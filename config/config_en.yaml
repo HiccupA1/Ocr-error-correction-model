@@ -1,0 +1,36 @@
+﻿language: en
+model:
+  name_or_path: t5-small
+  prefix: 'fix ocr: '
+  max_source_length: 256
+  max_target_length: 256
+
+corruption:
+  char_sub_prob: 0.08
+  char_delete_prob: 0.02
+  char_insert_prob: 0.02
+  space_drop_prob: 0.03
+  space_insert_prob: 0.03
+  case_flip_prob: 0.02
+  identity_prob: 0.10
+
+training:
+  output_dir: ./models_saved/t5_ocr_en
+  batch_size: 16
+  eval_batch_size: 16
+  learning_rate: 3.0e-4
+  num_train_epochs: 5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  evaluation_strategy: epoch
+  save_strategy: epoch
+  load_best_model_at_end: true
+  metric_for_best_model: cer
+  greater_is_better: false
+  fp16: false
+
+ocr:
+  tesseract_cmd: 'tesseract'
+  lang: 'eng'
+  psm: 3
+  oem: 1

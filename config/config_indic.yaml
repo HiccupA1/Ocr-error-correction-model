@@ -1,0 +1,44 @@
+﻿language: indic
+supported_languages:
+  - tam
+  - hin
+
+model:
+  name_or_path: ai4bharat/IndicBART
+  fallback_model: google/mt5-small
+  prefix: 'fix ocr: '
+  max_source_length: 256
+  max_target_length: 256
+
+corruption:
+  matra_drop_prob: 0.07
+  virama_drop_prob: 0.08
+  visual_confuse_prob: 0.08
+  char_delete_prob: 0.02
+  char_insert_prob: 0.02
+  space_drop_prob: 0.04
+  space_insert_prob: 0.03
+  identity_prob: 0.10
+
+training:
+  output_dir: ./models_saved/indic_ocr_post_corrector
+  batch_size: 8
+  eval_batch_size: 8
+  learning_rate: 2.0e-4
+  num_train_epochs: 6
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  evaluation_strategy: epoch
+  save_strategy: epoch
+  load_best_model_at_end: true
+  metric_for_best_model: cer
+  greater_is_better: false
+  fp16: false
+
+ocr:
+  tesseract_cmd: 'tesseract'
+  lang_mapping:
+    tam: 'tam'
+    hin: 'hin'
+  psm: 3
+  oem: 1
